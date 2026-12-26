@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}ML readiness — Chhatravani{% endblock %}
+{% block content %}
+<div class="container py-4">
+<a href="{{ url_for('analytics.dashboard',role='management') }}">Back to analytics</a>
+<h2>Machine learning evaluation and readiness</h2>
+<p>Experimental classifier: {{ evaluation.n }} authored synthetic examples, {{ evaluation.folds }} stratified folds. Each fold fits preprocessing and classification on its training partition. Results are not real-world accuracy.</p>
+<div class="row g-3 mb-4">{% for name,value in evaluation.metrics.items() %}<div class="col-md-3"><div class="card p-3">{{ name }}<strong>{{ '%.2f'|format(value*100) }}%</strong></div></div>{% endfor %}</div>
+<h3>Confusion matrix</h3><p>Rows: actual category. Columns: predicted category. Numbers correspond to the category key below.</p>
+<div class="table-responsive"><table class="table table-bordered table-sm cv-matrix"><thead><tr><th>Actual / predicted</th>{% for label in evaluation.labels %}<th>{{ loop.index }}</th>{% endfor %}</tr></thead><tbody>{% for row in evaluation.matrix %}{% set outer_index = loop.index %}<tr><th>{{ loop.index }}</th>{% for value in row %}<td class="{% if value == 0 %}cv-zero{% elif loop.index == outer_index %}cv-correct{% else %}cv-error{% endif %}">{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="text-muted">Green: correct classifications; amber: incorrect classifications; grey: zero. Counts are shown in every cell.</p><ol class="cv-category-key">{% for label in evaluation.labels %}<li>{{ label }}</li>{% endfor %}</ol>
+<h3>Institutional data readiness</h3><p>Provisional screening floors only. Meeting a floor does not activate a model. No predictions are produced.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Module</th><th>Observed</th><th>Screening floor</th><th>Status</th></tr></thead><tbody>{% for name,count,floor,unit in checks %}<tr><td>{{ name }}</td><td>{{ count }} {{ unit }}<progress class="cv-readiness" value="{{ [count,floor]|min }}" max="{{ floor }}" aria-label="{{ name }} readiness"></progress></td><td>{{ floor }}</td><td>{{ 'Insufficient data' if count < floor else 'Evaluation required' }} — disabled</td></tr>{% endfor %}</tbody></table></div>
+<p>Sentiment scoring is deferred: no validated campus-domain sentiment model is available. Complaint urgency and legitimacy must not be inferred from sentiment.</p>
+</div>{% endblock %}

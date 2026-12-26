@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Chhatravani{% endblock %}</title>
+
+    <link 
+        href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" 
+        rel="stylesheet"
+    >
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/redesign.css', v='14.3') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css', v='14b1') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/final_ui.css', v='14efg1') }}">
+</head>
+
+<body>
+<a class="cv-skip" href="#cv-main">Skip to content</a>
+<header class="cv-header"><nav class="cv-nav" aria-label="Main navigation">
+<a class="cv-brand" href="{{ url_for('home') }}"><span class="cv-mark" aria-hidden="true">CV</span>Chhatravani</a>
+<div class="cv-links">
+{% if current_user.is_authenticated and current_user.role == 'student' %}
+<a href="{{ url_for('student_dashboard') }}">Dashboard</a><a href="{{ url_for('complaint.create_complaint') }}">New complaint</a><a href="{{ url_for('complaint.my_complaints') }}">My complaints</a><a href="{{ url_for('complaint.public_complaints') }}">Public feed</a><a href="{{ url_for('analytics.dashboard',role='student') }}">Analytics</a><a href="{{ url_for('auth.student_profile') }}">Profile</a>
+{% elif current_user.is_authenticated and current_user.role == 'management' %}
+<a href="{{ url_for('management.dashboard') }}">Dashboard</a><a href="{{ url_for('analytics.dashboard',role='management') }}">Analytics</a><a href="{{ url_for('accountability.management_report') }}">Accountability</a><a href="{{ url_for('ml_readiness.dashboard') }}">ML readiness</a>
+{% elif current_user.is_authenticated and current_user.role == 'higher_authority' %}
+<a href="{{ url_for('authority.dashboard') }}">Dashboard</a><a href="{{ url_for('analytics.dashboard',role='authority') }}">Analytics</a><a href="{{ url_for('accountability.authority_report') }}">Accountability</a>
+{% else %}<a href="{{ url_for('auth.student_login') }}">Student</a><a href="{{ url_for('management.login') }}">Management</a><a href="{{ url_for('authority.login') }}">Higher authority</a>{% endif %}
+</div></nav></header>
+{% set workspace = current_user.is_authenticated and current_user.role in ['student','management','higher_authority'] and request.endpoint not in ['home','auth.student_login','auth.student_register','management.login','management.register','authority.login'] %}
+{% if workspace %}<div class="cv-shell"><aside class="cv-sidebar" aria-label="Workspace navigation"><small>WORKSPACE</small>
+{% if current_user.role == 'student' %}<a href="{{ url_for('student_dashboard') }}">Dashboard</a><a href="{{ url_for('complaint.create_complaint') }}">New complaint</a><a href="{{ url_for('complaint.my_complaints') }}">My complaints</a><a href="{{ url_for('complaint.public_complaints') }}">Public feed</a><a href="{{ url_for('analytics.dashboard',role='student') }}">Analytics</a><a href="{{ url_for('auth.student_profile') }}">Profile</a>
+{% elif current_user.role == 'management' %}<a href="{{ url_for('management.dashboard') }}">Dashboard</a><a href="{{ url_for('analytics.dashboard',role='management') }}">Analytics</a><a href="{{ url_for('accountability.management_report') }}">Accountability</a><a href="{{ url_for('ml_readiness.dashboard') }}">ML readiness</a>
+{% else %}<a href="{{ url_for('authority.dashboard') }}">Dashboard</a><a href="{{ url_for('analytics.dashboard',role='authority') }}">Analytics</a><a href="{{ url_for('accountability.authority_report') }}">Accountability</a>{% endif %}</aside>{% endif %}
+<div id="cv-main" class="cv-main" tabindex="-1">
+
+    <!-- Centralized Flash Notification System -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="container mt-3">
+
+                {% for category, message in messages %}
+
+                    <div class="alert alert-{{ category }} alert-dismissible fade show"
+                         role="alert">
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- Page Content -->
+
+    {% block content %}
+    {% endblock %}
+
+
+</div>{% if workspace %}</div>{% endif %}
+<footer class="cv-footer">Chhatravani · Student grievance and institutional accountability platform</footer>
+<script defer src="{{ url_for('static', filename='js/redesign.js') }}"></script>
+    <!-- Bootstrap JavaScript -->
+
+    <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

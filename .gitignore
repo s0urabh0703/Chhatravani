@@ -1,0 +1,145 @@
+
+# ==========================================
+# CHHATRAVANI - GIT IGNORE
+# ==========================================
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask instance configuration
+instance/
+
+# Database backups and exports
+backups/
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+
+# User-uploaded files
+static/uploads/
+
+# Application logs
+*.log
+logs/
+
+# Testing and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+venv313/
+
+# ==========================================
+# SECURITY 08G - ADDITIONAL PROTECTION
+# ==========================================
+
+# Local source archives and packages
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Temporary source backups
+*_before_security*.py
+*_backup.py
+*.bak
+*.old
+*.orig
+
+# Private keys and certificate containers
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local credential files
+.my.cnf
+.mylogin.cnf
+credentials.json
+secrets.json
+secrets/
+credentials/
+
+# Backup manifests and recovery directories
+Chhatravani_Private_Backups/
+Backup_*/
+Recovery_Files_Test_*/
+
+# Local security reports
+security_reports/
+pip-audit-report.json
+
+
+# Preserve legitimate backup verification utility
+!/verify_backup.py
+
+# Exclude historical dependency snapshots
+requirements_before_security*.txt
+
+
+# Reserved production credentials
+Production_Secrets_*.txt
+production-secrets/
+.env.rotation.tmp
+
+
+# Nationwide datasets pending redistribution review
+all_institutions.csv
+nationwide_import_rejected.csv
+
+
+# Production configuration template exception
+!/.env.production.example
+
+# Render deployment files
+!/.env.render.example
+!/certs/isrg-root-x1.pem
+
+# Local testing and administrative utilities
+/fasttrack_*.py
+/security*_test*.py
+/security*_verify.py
+/security_smoke.py
+/SECURITY*_README.txt
+/check_schema.py
+/backup_chhatravani.py
+/verify_backup.py
+/migrate_private_files.py
+/import_nationwide.py
+/install_*.py
+/CREDENTIAL_RECOVERY.md
+/DISASTER_RECOVERY.md
+/requirements-production-win313.lock.txt
+/requirements_before_*.txt
+
+# Additional private data protection
+*.credential
+*.dump
+*.env
+*.secret
+/static/complaint_images/
+/static/profile_photos/
+/static/resolution_evidence/

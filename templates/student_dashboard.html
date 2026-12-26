@@ -1,0 +1,487 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Chhatravani{% endblock %}
+
+{% block content %}<div class="container pt-3"><a class="btn btn-outline-primary" href="{{ url_for('analytics.dashboard',role='student') }}">Complaint analytics</a></div>
+
+<div class="dashboard-page">
+
+    <!-- Top Navigation -->
+    <nav class="dashboard-navbar">
+
+        <div class="dashboard-brand">
+            <div class="brand-logo">CV</div>
+
+            <div>
+                <div class="brand-name">Chhatravani</div>
+                <div class="brand-subtitle">Student Grievance Platform</div>
+            </div>
+        </div>
+
+        <div class="dashboard-user">
+
+            <div class="user-mini-profile">
+
+                {% if user.profile_photo %}
+                    <img
+                        src="{{ url_for('workflow.profile_photo') }}"
+                        alt="Profile Photo"
+                        class="user-avatar"
+                    >
+                {% else %}
+                    <div class="user-avatar user-avatar-placeholder">
+                        {{ user.name[0]|upper }}
+                    </div>
+                {% endif %}
+
+                <div class="user-mini-info">
+                    <strong>{{ user.name }}</strong>
+                    <span>Student</span>
+                </div>
+
+            </div>
+
+            <form method="post" action="{{ url_for('auth.student_logout') }}">
+<input type="hidden" name="csrf_token" value="{{ form_token() }}">
+<button type="submit" class="logout-btn">Logout</button></form>
+
+        </div>
+
+    </nav>
+
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <span class="welcome-label">
+                    STUDENT DASHBOARD
+                </span>
+
+                <h1>
+                    Hello, {{ user.name.split()[0] }} 👋
+                </h1>
+
+                <p>
+                    Report problems, track your complaints and help
+                    improve your campus community.
+                </p>
+            </div>
+
+            <a
+                href="{{ url_for('complaint.create_complaint') }}"
+                class="primary-action-btn"
+            >
+                + Submit New Complaint
+            </a>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue-icon">
+                    📋
+                </div>
+
+                <div>
+                    <span>Total Complaints</span>
+                    <strong>{{ total_complaints }}</strong>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange-icon">
+                    ⏳
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong>{{ pending_complaints }}</strong>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon green-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <span>Resolved</span>
+                    <strong>{{ resolved_complaints }}</strong>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple-icon">
+                    🔎
+                </div>
+
+                <div>
+                    <span>Verified Issues</span>
+                    <strong>{{ verified_issues }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Main Dashboard Grid -->
+        <section class="dashboard-main-grid">
+
+            <!-- Quick Actions -->
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>What would you like to do?</p>
+                    </div>
+
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <a
+                        href="{{ url_for('complaint.create_complaint') }}"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            📝
+                        </div>
+
+                        <div>
+                            <h3>Submit Complaint</h3>
+
+                            <p>
+                                Report an issue to your college
+                                administration.
+                            </p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('complaint.my_complaints') }}"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            📋
+                        </div>
+
+                        <div>
+                            <h3>My Complaints</h3>
+
+                            <p>
+                                Track the status of complaints
+                                you submitted.
+                            </p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('complaint.public_complaints') }}"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            🔍
+                        </div>
+
+                        <div>
+                            <h3>Community Support</h3>
+
+                            <p>
+                                Support public complaints reported
+                                by other students.
+                            </p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('auth.student_profile') }}"
+                        class="action-card"
+                    >
+
+                        <div class="action-icon">
+                            👤
+                        </div>
+
+                        <div>
+                            <h3>My Profile</h3>
+
+                            <p>
+                                View and update your student
+                                information.
+                            </p>
+                        </div>
+
+                        <span class="action-arrow">→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Profile Summary -->
+            <div class="dashboard-panel profile-summary-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>My Profile</h2>
+                        <p>Your account information</p>
+                    </div>
+
+                    <a
+                        href="{{ url_for('auth.student_profile') }}"
+                        class="edit-link"
+                    >
+                        Edit
+                    </a>
+
+                </div>
+
+
+                <div class="profile-summary">
+
+                    {% if user.profile_photo %}
+
+                        <img
+                            src="{{ url_for('workflow.profile_photo') }}"
+                            alt="Profile Photo"
+                            class="large-avatar"
+                        >
+
+                    {% else %}
+
+                        <div class="large-avatar avatar-placeholder">
+                            {{ user.name[0]|upper }}
+                        </div>
+
+                    {% endif %}
+
+                    <h3>{{ user.name }}</h3>
+
+                    <p>
+                        {{ user.email }}
+                    </p>
+
+                </div>
+
+
+                <div class="profile-details">
+
+                    <div>
+                        <span>Student ID</span>
+                        <strong>
+                            {{ user.student_id or "Not provided" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>College</span>
+                        <strong>
+                            {{ user.college.name if user.college else "Not assigned" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Phone</span>
+                        <strong>
+                            {{ user.phone or "Not provided" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Complaints -->
+        <section class="dashboard-panel recent-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Recent Complaints</h2>
+                    <p>Your latest grievance activity</p>
+                </div>
+
+                <a
+                    href="{{ url_for('complaint.my_complaints') }}"
+                    class="view-all-link"
+                >
+                    View All →
+                </a>
+
+            </div>
+
+
+            {% if recent_complaints %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Submitted</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in recent_complaints %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ item.complaint_id }}
+                                    </td>
+
+                                    <td>
+                                        <strong>{{ item.title }}</strong>
+                                    </td>
+
+                                    <td>
+                                        {{ item.category }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if item.status in ["Resolved", "Closed"] %}
+
+                                            <span class="badge bg-success">
+                                                {{ item.status }}
+                                            </span>
+
+                                        {% elif item.status == "In Progress" %}
+
+                                            <span class="badge bg-primary">
+                                                {{ item.status }}
+                                            </span>
+
+                                        {% elif item.status == "Reopened" %}
+
+                                            <span class="badge bg-danger">
+                                                {{ item.status }}
+                                            </span>
+
+                                        {% elif item.status in ["Acknowledged", "Under Review"] %}
+
+                                            <span class="badge bg-info text-dark">
+                                                {{ item.status }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-secondary">
+                                                {{ item.status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        {{ item.created_at.strftime('%d %b %Y') if item.created_at else "Not available" }}
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="{{ url_for('complaint.complaint_details', complaint_id=item.complaint_id) }}"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            View Details
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📭
+                    </div>
+
+                    <h3>No complaints yet</h3>
+
+                    <p>
+                        You haven't submitted any complaints.
+                        If you are facing an issue, you can report it here.
+                    </p>
+
+                    <a
+                        href="{{ url_for('complaint.create_complaint') }}"
+                        class="secondary-action-btn"
+                    >
+                        Submit Your First Complaint
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        © 2026 Chhatravani · Multi-College Student Grievance Platform
+    </footer>
+
+</div>
+
+{% endblock %}

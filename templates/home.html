@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Chhatravani — Student grievance platform{% endblock %}
+{% block content %}
+<div class="container py-3 pb-5">
+<section class="cv-hero"><p class="cv-eyebrow">Nationwide student grievance platform</p><h1>Every student. Every voice.</h1><p class="fs-5">Report campus issues, follow their resolution and connect with responsible institutions through one transparent platform.</p><a class="btn btn-light mt-2" href="{{ url_for('auth.student_login') }}">Access student portal</a></section>
+<h2 class="mb-3">Choose your workspace</h2><div class="row g-3">
+{% for number,title,description,endpoint in [('01','Student portal','Submit complaints, support public issues and track official responses.','auth.student_login'),('02','College management','Review institutional complaints, record actions and monitor performance.','management.login'),('03','Higher authority','Review escalated grievances and monitor institutional accountability.','authority.login')] %}<div class="col-lg-4"><section class="card cv-portal"><span class="cv-eyebrow text-muted">Workspace {{ number }}</span><h3>{{ title }}</h3><p>{{ description }}</p><a class="btn btn-outline-primary" href="{{ url_for(endpoint) }}">Open {{ title|lower }}</a></section></div>{% endfor %}</div>
+<h2 class="mt-5 mb-3">From reporting to resolution</h2><div class="row g-4">{% for title,description in [('Report','Describe the issue and choose public or private visibility.'),('Track','Follow official responses and progress updates.'),('Resolve','Confirm resolution or reopen an unresolved issue.')] %}<div class="col-md-4"><div class="cv-step"><h3 class="h5">{{ title }}</h3><p>{{ description }}</p></div></div>{% endfor %}</div></div>
+{% endblock %}

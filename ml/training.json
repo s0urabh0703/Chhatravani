@@ -1,0 +1,17 @@
+{
+"Academic/Classroom":["lecture cancelled without notice","classroom projector not working","exam timetable conflict","teacher absent from class"],
+"Internet/Technology":["wifi connection keeps dropping","internet network unavailable","computer lab login failure","campus portal server error"],
+"Hostel":["hostel room mattress damaged","warden unavailable at dormitory","hostel room allocation problem","dormitory cupboard broken"],
+"Electrical":["ceiling fan stopped spinning","light bulb not working","power socket damaged","electricity outage in building"],
+"Water/Plumbing":["water tap leaking continuously","pipe burst in bathroom","no drinking water supply","blocked drain overflowing"],
+"Cleanliness/Sanitation":["toilet is dirty","garbage bins overflowing","corridor needs cleaning","sanitation staff not collecting rubbish"],
+"Cafeteria/Mess":["mess food served cold","canteen meal quality poor","cafeteria menu unavailable","food portions too small"],
+"Transport":["college bus arriving late","shuttle route cancelled","bus driver missed stop","transport schedule unreliable"],
+"Parking":["parking lot overcrowded","vehicle parking spaces unavailable","bicycle stand damaged","parking permit problem"],
+"Security/Safety":["security guard absent","unauthorized person entered campus","unsafe entrance gate","emergency exit blocked"],
+"Campus Infrastructure":["building roof damaged","broken staircase railing","campus road potholes","wall plaster falling"],
+"Library":["library books unavailable","reading room overcrowded","book borrowing system broken","library opening hours too short"],
+"Medical/First Aid":["first aid kit empty","campus clinic closed","medical supplies unavailable","nurse not available"],
+"Sports/Recreation":["sports ground damaged","gym equipment broken","basketball court unavailable","recreation facilities closed"],
+"Other":["student certificate request delayed","administrative paperwork missing","fee receipt incorrect","office document not issued"]
+}

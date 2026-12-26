@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+
+{% block title %}Complaint Details - Chhatravani{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Complaint Details
+            </h2>
+
+            <p class="text-muted mb-0">
+                {{ complaint.complaint_id }}
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('complaint.my_complaints') }}"
+            class="btn btn-outline-secondary"
+        >
+            ← My Complaints
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Main Complaint -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between">
+
+                        <h4 class="fw-bold">
+                            {{ complaint.title }}
+                        </h4>
+
+                        {% if complaint.status == "Resolved" %}
+
+                            <span class="badge bg-success align-self-start">
+                                Resolved
+                            </span>
+
+                        {% elif complaint.status == "In Progress" %}
+
+                            <span class="badge bg-warning text-dark align-self-start">
+                                In Progress
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-primary align-self-start">
+                                {{ complaint.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <h6 class="fw-bold">
+                        Description
+                    </h6>
+
+                    <p>
+                        {{ complaint.description }}
+                    </p>
+
+
+                    <div class="row mt-4">
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Category
+                            </small>
+
+                            <div class="fw-semibold">
+                                {{ complaint.category }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Subcategory
+                            </small>
+
+                            <div class="fw-semibold">
+                                {{ complaint.subcategory or "Not specified" }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Department
+                            </small>
+
+                            <div class="fw-semibold">
+                                {{ complaint.department or "Not assigned" }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Location
+                            </small>
+
+                            <div class="fw-semibold">
+                                {{ complaint.location or "Not specified" }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Priority
+                            </small>
+
+                            <div class="fw-semibold">
+                                {{ complaint.priority }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Visibility
+                            </small>
+
+                            <div class="fw-semibold">
+                                {{ complaint.visibility }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Evidence -->
+
+                    {% if complaint.evidence_image %}
+
+                        <hr>
+
+                        <h6 class="fw-bold">
+                            Evidence
+                        </h6>
+
+                        <a class="btn btn-outline-primary" href="{{ url_for('workflow.evidence',cid=complaint.complaint_id) }}">Download evidence</a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Status / Timeline -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">
+                        Recorded milestones
+                    </h5>
+
+
+                    <!-- Submitted -->
+
+                    <div class="mb-4">
+
+                        <div class="fw-semibold">
+                            Complaint Submitted
+                        </div>
+
+                        <small class="text-muted">
+
+                            {{ complaint.created_at.strftime(
+                                "%d %b %Y, %I:%M %p UTC"
+                            ) }}
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- Acknowledged -->
+
+                    {% if complaint.acknowledged_at %}
+
+                        <div class="mb-4">
+
+                            <div class="fw-semibold">
+                                Complaint Acknowledged
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.acknowledged_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- In Progress -->
+
+                    {% if complaint.in_progress_at %}
+
+                        <div class="mb-4">
+
+                            <div class="fw-semibold">
+                                Work Started
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.in_progress_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Escalation Eligibility -->
+
+                    {% if complaint.escalation_eligible_at %}
+
+                        <div class="mb-4">
+
+                            <div class="fw-semibold">
+                                Escalation Eligibility
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.escalation_eligible_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Escalated -->
+
+                    {% if complaint.escalated_at %}
+
+                        <div class="mb-4">
+
+                            <div class="fw-semibold">
+                                Escalated to Higher Authority
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.escalated_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Higher Authority Review -->
+
+                    {% if complaint.higher_authority_reviewed_at %}
+
+                        <div class="mb-4">
+
+                            <div class="fw-semibold">
+                                Higher Authority Review
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.higher_authority_reviewed_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Resolved -->
+
+                    {% if complaint.resolved_at %}
+
+                        <div class="mb-4">
+
+                            <div class="fw-semibold">
+                                Complaint Resolved
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.resolved_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Closed -->
+
+                    {% if complaint.closed_at %}
+
+                        <div>
+
+                            <div class="fw-semibold">
+                                Complaint Closed
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ complaint.closed_at.strftime(
+                                    "%d %b %Y, %I:%M %p UTC"
+                                ) }}
+
+                            </small>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container pb-5">
+{% set c=complaint %}{% set responses=c.official_responses|sort(attribute='id') %}{% set activities=c.activity_history|sort(attribute='id') %}
+{% include 'escalation_panel.html' %}
+{% if escalation_eligible(c) %}<div class="card p-3 mt-3"><h5>Escalate to higher authority</h5><p>No official response within five days.</p><form method="post" action="{{ url_for('authority.escalate',cid=c.complaint_id) }}"><input type="hidden" name="csrf_token" value="{{ form_token() }}"><textarea name="reason" required maxlength="5000" class="form-control mb-2" placeholder="Reason for escalation"></textarea><button class="btn btn-warning">Request escalation</button></form></div>{% endif %}
+{% include 'workflow_history.html' %}
+{% if c.status == 'Resolved' %}
+<div class="card p-3 mt-3"><h5>Confirm resolution</h5><form method="post" action="{{ url_for('workflow.resolution',cid=c.complaint_id) }}"><input type="hidden" name="csrf_token" value="{{ form_token() }}"><label class="form-label">Reason (required to reopen)</label><textarea name="reason" maxlength="5000" class="form-control mb-3"></textarea><button name="action" value="close" class="btn btn-success">Accept and close</button> <button name="action" value="reopen" class="btn btn-outline-danger">Reopen complaint</button></form></div>
+{% endif %}</div>
+{% endblock %}

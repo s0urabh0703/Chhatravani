@@ -1,0 +1,12 @@
+<section class="card p-3 mt-3 cv-history" aria-label="Complaint history">
+<h3>Complaint history</h3><p class="text-muted">Recorded responses and actions in chronological order (UTC).</p>
+{% set history = namespace(items=[]) %}
+{% for r in responses %}{% set history.items = history.items + [(r.created_at, 'response', r)] %}{% endfor %}
+{% for a in activities %}{% set history.items = history.items + [(a.created_at, 'activity', a)] %}{% endfor %}
+<ol class="cv-timeline">
+{% for stamp,kind,item in history.items|sort(attribute='0') %}
+<li><div class="cv-event-head"><strong>{{ item.response_type if kind == 'response' else item.action_type }}</strong><span class="text-muted">{{ stamp }} UTC</span></div>
+<small>{{ 'Official response' if kind == 'response' else 'Activity record' }}</small>
+{% if kind == 'response' %}<p class="cv-event-text">{{ item.response_text }}</p>{% if item.evidence_path and current_user.role != 'higher_authority' %}<a href="{{ url_for('workflow.response_evidence',cid=c.complaint_id,rid=item.id) }}">Download resolution evidence</a>{% endif %}
+{% else %}<p class="mb-1">{{ item.old_status or '—' }} → {{ item.new_status or '—' }}</p><p class="cv-event-text">{{ item.description }}</p>{% endif %}</li>
+{% else %}<li>No recorded responses or actions yet.</li>{% endfor %}</ol></section>

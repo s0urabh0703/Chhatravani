@@ -1,0 +1,8 @@
+(() => {
+ const root=document.getElementById('college-picker'); if(!root)return;
+ const state=root.querySelector('#state'), district=root.querySelector('#district'), search=root.querySelector('#college-search'), select=root.querySelector('#college-id'), other=root.querySelector('#other-college'), msg=root.querySelector('#college-message');
+ let timer, seq=0;
+ function toggle(){const yes=select.value==='others';other.hidden=!yes;state.required=yes;district.required=yes;other.querySelectorAll('input,textarea').forEach(e=>{e.disabled=!yes;e.required=yes;});}
+ async function load(){const n=++seq;const previous=select.value;try{const params=new URLSearchParams({q:search.value,state:state.value,district:district.value});const r=await fetch(root.dataset.url+'?'+params);if(!r.ok)throw Error();const rows=await r.json();if(n!==seq)return;select.replaceChildren(new Option('Select your college',''));for(const c of rows)select.add(new Option([c.name,c.district,c.state,c.status==='Pending'?'Pending verification':''].filter(Boolean).join(' — '),c.id));select.add(new Option('Others — Enter your college name','others'));if([...select.options].some(o=>o.value===previous))select.value=previous;msg.textContent=rows.length===100?'Showing first 100 matches. Refine your search.':rows.length+' institutions found.';toggle();}catch(e){if(n===seq)msg.textContent='Unable to load colleges. Please retry your search.';}}
+ function schedule(){clearTimeout(timer);timer=setTimeout(load,250);}state.addEventListener('change',schedule);district.addEventListener('input',schedule);search.addEventListener('input',schedule);select.addEventListener('change',toggle);toggle();load();
+})();

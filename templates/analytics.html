@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Complaint Analytics — Chhatravani{% endblock %}
+{% block content %}
+<div class="container py-4">
+<a href="{{ url_for({'student':'student_dashboard','management':'management.dashboard','authority':'authority.dashboard'}[role]) }}">Back to dashboard</a>
+<h2 class="mt-3">Complaint analytics</h2>
+{% if role == "management" %}<a class="btn btn-outline-primary mb-2" href="{{ url_for('ml_readiness.dashboard') }}">ML evaluation and readiness</a>{% endif %}
+<p>{{ {'student':'Your own complaints','management':'Your institution','authority':'Nationwide escalated complaints only'}[role] }}</p>
+<p class="text-muted">Submission-date cohort, UTC dates, current statuses. Durations use observed events only; missing events are excluded. Resolution uses earliest recorded resolution, with stored timestamp fallback.</p>
+{% if role != 'authority' %}<form method="get" class="row g-2 mb-3 cv-analytics-grid">
+{% for field in ['start','end','category','department','state','district'] %}<div class="col-md-4"><label class="form-label" for="{{ field }}">{{ field|title }}</label><input id="{{ field }}" name="{{ field }}" type="{{ 'date' if field in ['start','end'] else 'text' }}" class="form-control" value="{{ filters[field] }}"></div>{% endfor %}
+<div><button class="btn btn-primary">Filter</button> <a href="{{ url_for('analytics.dashboard',role=role) }}">Reset</a></div></form>{% endif %}
+{% if role != 'student' %}<div class="mb-3">{% for fmt in ['csv','xlsx'] %}<a class="btn btn-outline-primary" href="{{ url_for('analytics.dashboard',role=role,format=fmt,**filters) }}">Export {{ fmt|upper }}</a> {% endfor %}</div>{% endif %}
+{% if report.suppressed %}<div class="alert alert-light border" role="status">Insufficient observations for aggregate reporting.</div>{% endif %}
+{% if role == 'authority' %}<p>Privacy policy: breakdowns containing groups smaller than 10 are withheld. Detailed duration statistics and overview are withheld.</p>{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bi.css') }}">
+<section aria-label="Visual analytics" class="bi-panel mb-4">
+{% if report.tables %}<h3>Visual analytics</h3>{% endif %}
+{% if report.tables.get('Overview') %}<div class="row g-2 mb-3 cv-analytics-grid">{% for label,value in report.tables['Overview'] %}<div class="col-6 col-lg-4"><div class="card p-3 h-100"><small>{{ label }}</small><strong class="fs-4">{{ value if value is not none else 'N/A' }}{% if label == 'Current closure percentage' and value is not none %}%{% endif %}</strong></div></div>{% endfor %}</div>{% endif %}
+{% if report.tables %}<div id="bi-charts" class="row g-3"></div><p id="bi-status" role="status" class="text-muted">Loading charts…</p>{% endif %}
+<script id="bi-data" type="application/json">{{ report.tables|tojson }}</script>
+<script defer src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/bi.js') }}"></script>
+</section>
+{% if report.tables %}<h3>Detailed statistical tables</h3>{% endif %}
+<div class="row g-3">{% for section,rows in report.tables.items() %}<div class="col-lg-6"><div class="card p-3"><h5>{{ section }}</h5><table class="table table-sm"><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>{% for key,value in rows %}<tr><td>{{ key }}</td><td>{{ value if value is not none else 'N/A' }}</td></tr>{% else %}<tr><td colspan="2">No observations</td></tr>{% endfor %}</tbody></table></div></div>{% endfor %}</div>
+</div>{% endblock %}

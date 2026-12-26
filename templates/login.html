@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Login - Chhatravani
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center align-items-center cv-login-row">
+
+    <div class="cv-login-column">
+
+            <div class="login-card">
+
+                <div class="card-icon">
+                    🎓
+                </div>
+
+                <h2 class="mb-2">Student Login</h2>
+
+                <p class="text-muted mb-4">
+                    Login to access your Chhatravani account.
+                </p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST" action="{{ url_for('auth.student_login') }}">
+<input type="hidden" name="csrf_token" value="{{ form_token() }}">
+
+                    <div class="mb-3 text-start">
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3 text-start">
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100 mt-2">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="mt-4">
+                    <p class="mb-0">
+                        Don't have an account?
+                    </p>
+
+                    <a href="{{ url_for('auth.student_register') }}">
+                        Create New Account
+                    </a>
+                </div>
+
+                <div class="mt-3">
+                    <a href="/">
+                        ← Back to Home
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

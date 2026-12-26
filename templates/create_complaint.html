@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint - Chhatravani{% endblock %}
+
+{% block content %}
+
+<div class="container cv-form-page py-4">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Submit a Complaint</h2>
+        <p class="text-muted">
+            Report an issue in your college and track its resolution.
+        </p>
+    </div>
+
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ form_token() }}">
+
+                <!-- Complaint Title -->
+                <div class="mb-4">
+                    <label for="title" class="form-label fw-semibold">
+                        Complaint Title <span class="text-danger">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="title"
+                        name="title"
+                        maxlength="200"
+                        placeholder="Example: WiFi not working in Hostel Block B"
+                        required
+                    >
+
+                    <div class="form-text">
+                        Give a short and clear title for the issue.
+                    </div>
+                </div>
+
+
+                <!-- Category -->
+                <div class="mb-4">
+                    <label for="category" class="form-label fw-semibold">
+                        Complaint Category <span class="text-danger">*</span>
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="category"
+                        name="category"
+                        required
+                    >
+                        <option value="">Select category</option>
+
+                        <option value="Academic/Classroom">
+                            Academic/Classroom
+                        </option>
+
+                        <option value="Internet/Technology">
+                            Internet/Technology
+                        </option>
+
+                        <option value="Hostel">
+                            Hostel
+                        </option>
+
+                        <option value="Electrical">
+                            Electrical
+                        </option>
+
+                        <option value="Water/Plumbing">
+                            Water/Plumbing
+                        </option>
+
+                        <option value="Cleanliness/Sanitation">
+                            Cleanliness/Sanitation
+                        </option>
+
+                        <option value="Cafeteria/Mess">
+                            Cafeteria/Mess
+                        </option>
+
+                        <option value="Transport">
+                            Transport
+                        </option>
+
+                        <option value="Parking">
+                            Parking
+                        </option>
+
+                        <option value="Security/Safety">
+                            Security/Safety
+                        </option>
+
+                        <option value="Campus Infrastructure">
+                            Campus Infrastructure
+                        </option>
+
+                        <option value="Library">
+                            Library
+                        </option>
+
+                        <option value="Medical/First Aid">
+                            Medical/First Aid
+                        </option>
+
+                        <option value="Sports/Recreation">
+                            Sports/Recreation
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Subcategory -->
+                <div class="mb-4">
+                    <label for="subcategory" class="form-label fw-semibold">
+                        Subcategory
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="subcategory"
+                        name="subcategory"
+                        maxlength="100"
+                        placeholder="Example: Slow WiFi"
+                    >
+
+                    <div class="form-text">
+                        Specify the particular issue if applicable.
+                    </div>
+                </div>
+
+
+                <!-- Department -->
+                <div class="mb-4">
+                    <label for="department" class="form-label fw-semibold">
+                        Responsible Department
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="department"
+                        name="department"
+                    >
+
+                        <option value="">
+                            Select department
+                        </option>
+
+                        <option value="Administration">
+                            Administration
+                        </option>
+
+                        <option value="Academic Department">
+                            Academic Department
+                        </option>
+
+                        <option value="IT Department">
+                            IT Department
+                        </option>
+
+                        <option value="Hostel Administration">
+                            Hostel Administration
+                        </option>
+
+                        <option value="Electrical Department">
+                            Electrical Department
+                        </option>
+
+                        <option value="Maintenance Department">
+                            Maintenance Department
+                        </option>
+
+                        <option value="Housekeeping">
+                            Housekeeping
+                        </option>
+
+                        <option value="Transport Department">
+                            Transport Department
+                        </option>
+
+                        <option value="Security Department">
+                            Security Department
+                        </option>
+
+                        <option value="Library">
+                            Library
+                        </option>
+
+                        <option value="Cafeteria/Mess">
+                            Cafeteria/Mess
+                        </option>
+
+                        <option value="Medical Department">
+                            Medical Department
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Location -->
+                <div class="mb-4">
+                    <label for="location" class="form-label fw-semibold">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="location"
+                        name="location"
+                        maxlength="200"
+                        placeholder="Example: Hostel Block B, 2nd Floor"
+                    >
+                </div>
+
+
+                <!-- Priority -->
+                <div class="mb-4">
+                    <label for="priority" class="form-label fw-semibold">
+                        Priority
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="priority"
+                        name="priority"
+                    >
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium" selected>
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                        <option value="Critical">
+                            Critical
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label for="description" class="form-label fw-semibold">
+                        Complaint Description
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="description"
+                        name="description"
+                        rows="6"
+                        placeholder="Describe the issue clearly, including what happened, where it happened and how it is affecting you."
+                        required
+                    ></textarea>
+
+                    <div class="form-text">
+                        Please provide enough information so the administration
+                        can understand and investigate the issue.
+                    </div>
+                </div>
+
+                <div class="border rounded p-3 mb-4" id="ml-assistant" data-url="{{ url_for('ml_assistant.assist') }}" data-token="{{ form_token() }}">
+                    <h5>Experimental complaint assistant</h5>
+                    <p class="small text-muted">Suggestions use synthetic training examples, not validated real-world predictions. Review all suggestions. Similarity searches recent public complaints at your college only.</p>
+                    <button type="button" class="btn btn-outline-primary" id="ml-analyze">Analyze complaint</button>
+                    <p id="ml-result" class="mt-2" role="status" style="white-space:pre-line"></p>
+                    <button type="button" class="btn btn-outline-secondary" id="ml-apply" hidden>Apply category and department</button>
+                </div>
+                <script src="{{ url_for('static', filename='js/ml_assistant.js') }}" defer></script>
+                <!-- Evidence Image -->
+                <div class="mb-4">
+
+                <label for="evidence_image" class="form-label fw-semibold">
+                    Evidence Image
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    id="evidence_image"
+                    name="evidence_image"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
+
+                <div class="form-text">
+                    Upload an image supporting your complaint.
+                    Maximum size: 5 MB.
+                    Supported formats: JPG, JPEG, PNG and WEBP.
+                </div>
+
+                </div>
+                
+                
+                <!-- Visibility -->
+                <div class="mb-4">
+
+                    <label for="visibility" class="form-label fw-semibold">
+                        Complaint Visibility
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="visibility"
+                        name="visibility"
+                    >
+
+                        <option value="Private" selected>
+                            Private - Only administration can see it
+                        </option>
+
+                        <option value="Public">
+                            Public - Other students can see and verify the issue
+                        </option>
+
+                    </select>
+
+                    <div class="form-text">
+                        Choose whether your complaint should appear in the public
+                        complaints feed.
+                    </div>
+
+                </div>
+
+
+                <!-- Anonymous Complaint -->
+                <div class="mb-4">
+
+                    <div class="form-check">
+
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="is_anonymous"
+                            name="is_anonymous"
+                        >
+
+                        <label
+                            class="form-check-label fw-semibold"
+                            for="is_anonymous"
+                        >
+                            Submit anonymously
+                        </label>
+
+                    </div>
+
+                    <div class="form-text">
+                        Your identity will be hidden from other students
+                        when your complaint is displayed publicly.
+                        Authorized administrators can still access your identity
+                        to investigate and manage the complaint.
+                    </div>
+
+                </div>
+
+
+
+                <!-- Information Box -->
+                <div class="alert alert-info">
+
+                    <strong>Important:</strong>
+
+                    <ul class="mb-0 mt-2">
+
+                        <li>
+                            Your complaint will initially be handled by
+                            your college administration.
+                        </li>
+
+                        <li>
+                            Complaints that remain unresolved may become
+                            eligible for escalation after the defined
+                            resolution period.
+                        </li>
+
+                        <li>
+                            Your complaint will receive a unique
+                            Chhatravani Complaint ID.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary px-4"
+                    >
+                        Submit Complaint
+                    </button>
+
+                    <a
+                        href="{{ url_for('student_dashboard') }}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

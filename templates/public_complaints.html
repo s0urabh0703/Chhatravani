@@ -1,0 +1,235 @@
+
+{% extends "base.html" %}
+
+{% block title %}Public Complaints - Chhatravani{% endblock %}
+
+{% block content %}
+
+<div class="container cv-feed-page py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Public Complaints</h2>
+        <p class="text-muted">
+            Explore publicly shared campus issues and help bring attention
+            to problems affecting students.
+        </p>
+    </div>
+
+    {% if complaints %}
+
+        <div class="row g-3">
+
+            {% for complaint in complaints %}
+
+                <div class="col-lg-6">
+
+                    <div class="card border-0 shadow-sm h-100">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between
+                                        align-items-start gap-3">
+
+                                <h5 class="fw-bold">
+                                    {{ complaint.title }}
+                                </h5>
+
+                                <span class="badge bg-primary">
+                                    {{ complaint.status }}
+                                </span>
+
+                            </div>
+
+                            <div class="small text-muted mb-3">
+                                {{ complaint.complaint_id }}
+                                · {{ complaint.category }}
+                            </div>
+
+                            <p>
+                                {% if complaint.description|length > 220 %}
+                                    {{ complaint.description[:220] }}...
+                                {% else %}
+                                    {{ complaint.description }}
+                                {% endif %}
+                            </p>
+
+                            <div class="small text-muted mb-3">
+
+                                <div>
+                                    <strong>Reporter:</strong>
+                                    {% if complaint.is_anonymous %}
+                                        Anonymous Student
+                                    {% else %}
+                                        {{ complaint.student.name }}
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <strong>Submitted:</strong>
+                                    {% if complaint.created_at %}
+                                        {{ complaint.created_at.strftime("%d %b %Y") }}
+                                    {% else %}
+                                        Date unavailable
+                                    {% endif %}
+                                </div>
+
+                                {% if complaint.department %}
+                                    <div>
+                                        <strong>Department:</strong>
+                                        {{ complaint.department }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                            <!-- Community Support Section -->
+
+                            <div class="border-top pt-3 mt-3">
+
+                                <div class="d-flex align-items-center
+                                            flex-wrap gap-3">
+
+                                    <!-- Total Support Count -->
+
+                                    <span class="fw-semibold">
+
+                                        {{ support_counts.get(complaint.id, 0) }}
+
+                                        {% if support_counts.get(complaint.id, 0) == 1 %}
+                                            Support
+                                        {% else %}
+                                            Supports
+                                        {% endif %}
+
+                                    </span>
+
+                                    <!-- Student Eligibility Check -->
+
+                                    {% if current_user.role == "student"
+                                          and current_user.is_active_user %}
+
+                                        <!-- Prevent Self Support -->
+
+                                        {% if complaint.student_id == current_user.id %}
+
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary btn-sm"
+                                                    disabled>
+
+                                                Your Complaint
+
+                                            </button>
+
+                                        <!-- Prevent Cross-College Support -->
+
+                                        {% elif current_user.college_id is none
+                                                or complaint.college_id != current_user.college_id %}
+
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary btn-sm"
+                                                    disabled>
+
+                                                Different College
+
+                                            </button>
+
+                                        {% else %}
+
+                                            <!-- Support Form -->
+
+                                            <form method="POST"
+                                                  action="{{ url_for(
+                                                      'complaint.support_complaint',
+                                                      complaint_id=complaint.id
+                                                  ) }}"
+                                                  class="m-0">
+
+                                                <!-- CSRF Security Token -->
+
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ support_csrf_token }}">
+
+                                                {% if complaint.id in supported_complaints %}
+
+                                                    <!-- Remove Existing Support -->
+
+                                                    <input type="hidden"
+                                                           name="action"
+                                                           value="remove">
+
+                                                    <button type="submit"
+                                                            class="btn btn-success btn-sm"
+                                                            title="Click to remove your support">
+
+                                                        ✓ Supported
+
+                                                    </button>
+
+                                                {% else %}
+
+                                                    <!-- Add New Support -->
+
+                                                    <input type="hidden"
+                                                           name="action"
+                                                           value="add">
+
+                                                    <button type="submit"
+                                                            class="btn btn-outline-primary btn-sm"
+                                                            title="Support this complaint">
+
+                                                        +1 Support
+
+                                                    </button>
+
+                                                {% endif %}
+
+                                            </form>
+
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                </div>
+
+                                <!-- Future Comments Section -->
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body text-center py-5">
+
+                <div style="font-size: 42px;">📢</div>
+
+                <h4 class="fw-bold mt-3">
+                    No public complaints yet
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Publicly shared complaints will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

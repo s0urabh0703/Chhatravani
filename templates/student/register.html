@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Registration - Chhatravani
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="register-card">
+
+        <div class="text-center mb-4">
+
+            <div class="auth-logo">
+                CV
+            </div>
+
+            <h2>Create Student Account</h2>
+
+            <p class="text-muted">
+                Register to use Chhatravani
+            </p>
+
+        </div>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        name="student_id"
+                        class="form-control"
+                        placeholder="Enter student ID"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        class="form-control"
+                        placeholder="Enter phone number"
+                    >
+
+                </div>
+
+
+        <div class="col-12 mb-3">
+
+            <label class="form-label">
+                College / University
+            </label>
+
+            <input
+                type="text"
+                name="college_name"
+                class="form-control"
+                placeholder="Enter your college or university name"
+                autocomplete="organization"
+                required
+            >
+
+            <small class="text-muted">
+                Enter the full name of your college or university.
+                Chhatravani will automatically check whether it already
+                exists in the platform.
+            </small>
+
+        </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        class="form-control"
+                        placeholder="Confirm password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-12 mb-4">
+
+                    <label class="form-label">
+                        Profile Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        name="profile_photo"
+                        class="form-control"
+                        accept="image/*"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary w-100"
+            >
+                Create Account
+            </button>
+
+        </form>
+
+
+        <div class="text-center mt-4">
+
+            Already have an account?
+
+            <a href="{{ url_for('student.login') }}">
+                Login
+            </a>
+
+        </div>
+
+
+        <div class="text-center mt-3">
+
+            <a href="{{ url_for('home') }}" class="text-muted">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
