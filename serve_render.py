@@ -35,7 +35,7 @@ def main():
         max_request_body_size=8*1024*1024,
         expose_tracebacks=False,
         clear_untrusted_proxy_headers=True,
-        trusted_proxy="*",
+        trusted_proxy="127.0.0.1",
         trusted_proxy_count=1,
         trusted_proxy_headers={"x-forwarded-proto"}
     )
@@ -43,3 +43,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
