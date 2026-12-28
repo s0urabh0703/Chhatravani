@@ -9,7 +9,7 @@ def apply_browser_security(headers, *, production, secure, static=False):
     headers['X-Frame-Options'] = 'DENY'
     headers['Referrer-Policy'] = 'same-origin'
     headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
-    headers['Content-Security-Policy'] = BASELINE
+    headers['Content-Security-Policy'] = CSP
     headers['Content-Security-Policy-Report-Only'] = CSP
     if not static:
         headers['Cache-Control'] = 'private, no-store'

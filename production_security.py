@@ -29,6 +29,17 @@ def configure_security(config, env=None):
         )
     ) or not url.password or url.database != 'chhatravani':
         raise RuntimeError('Production requires the restricted application database account')
+    if url.host not in (
+        '127.0.0.1',
+        'localhost',
+        '::1',
+        'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
+    ):
+        raise RuntimeError('Unapproved production database host')
+
+    if env.get('RENDER') == 'true' and url.host != 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com':
+        raise RuntimeError('Render requires the approved cloud database')
+
     if url.host == 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com':
         if url.username != 'T5AJFaQ1FWQNFn3.chhatravani_app':
             raise RuntimeError('Invalid cloud database account')

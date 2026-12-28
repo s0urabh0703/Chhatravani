@@ -23,7 +23,13 @@ def gateway_policy(env):
 def install_owner_gateway(app, env=None):
     if app.config['APP_ENV'] != 'production':
         return
-    token, networks = gateway_policy(os.environ if env is None else env)
+    env = os.environ if env is None else env
+    token, networks = gateway_policy(env)
+
+    if env.get('RENDER') == 'true' and networks:
+        raise RuntimeError(
+            'Owner network restrictions require verified client IP addresses'
+        )
 
     @app.before_request
     def require_owner_gateway():

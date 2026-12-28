@@ -1,6 +1,7 @@
 """Bounded, privacy-minimized HTTP security telemetry, single-process writer."""
 import json
 import logging
+import os
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from datetime import datetime, timezone
@@ -39,13 +40,19 @@ def install_security_monitor(app):
     logger = logging.Logger('chhatravani.security', logging.INFO)
     logger.propagate = False
     logger.addHandler(handler)
+
+    if os.environ.get('RENDER') == 'true':
+        console = logging.StreamHandler()
+        console.setFormatter(logging.Formatter('%(message)s'))
+        logger.addHandler(console)
     app.extensions['security_monitor'] = logger
     logger.info(record('monitor_started'))
 
     @app.after_request
     def monitor_response(response):
+        path = request.path.casefold()
         event = classify(response.status_code, request.endpoint, request.method,
-                         request.path == '/admin' or request.path.startswith('/admin/'),
+                         path == '/admin' or path.startswith('/admin/'),
                          not request.is_secure)
         if event:
             logger.info(record(event, response.status_code))
