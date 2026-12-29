@@ -1,0 +1,6 @@
+#college-picker #college-open {min-height:44px; height:auto; white-space:normal; overflow-wrap:anywhere; color:inherit;}
+#college-picker #college-results {max-height:320px; width:100%; min-width:0;}
+#college-picker #college-results[hidden] {display:none!important;}
+#college-picker #college-results button {white-space:normal; overflow-wrap:anywhere; padding:12px 14px; height:auto;}
+#college-picker #college-details {overflow-wrap:anywhere;}
+#college-picker {min-width:0;}

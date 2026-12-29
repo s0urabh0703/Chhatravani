@@ -13,7 +13,7 @@ from routes.directory import STATES
 from utils.login_security import revoke_sessions
 import re
 
-FIELDS = {'name':200,'state':100,'district':100,'address':300,'pin_code':6,'aishe_code':50}
+FIELDS = {'name':200,'state':100,'district':100,'city':100,'address':300,'pin_code':6,'aishe_code':50}
 
 def audit(action, target, before, after, reason):
     db.session.execute(text('INSERT INTO owner_audit (actor_id, action, target_id, before_data, after_data, reason, created_at) VALUES (:actor,:action,:target,:before,:after,:reason,:now)'), dict(actor=current_user.id,action=action,target=target,before=json.dumps(before),after=json.dumps(after),reason=reason,now=datetime.now(timezone.utc).replace(tzinfo=None)))

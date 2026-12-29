@@ -27,6 +27,7 @@ class College(db.Model):
     address = db.Column(db.String(300), nullable=True)
     state = db.Column(db.String(100), nullable=True)
     district = db.Column(db.String(100), nullable=True)
+    city = db.Column(db.String(100), nullable=True)
     pin_code = db.Column(db.String(6), nullable=True)
 
     # Institutional classification

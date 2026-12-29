@@ -28,6 +28,10 @@ def search():
     if district:
         q = q.filter_by(district=district)
 
+    city = request.args.get('city', '').strip()[:100]
+    if city:
+        q = q.filter_by(city=city)
+
     if term:
         q = q.filter(
             or_(
@@ -42,12 +46,30 @@ def search():
             name=c.name,
             district=c.district,
             state=c.state,
+            city=c.city,
+            aishe_code=c.aishe_code,
+            institution_type=c.institution_type,
+            affiliated_university=c.affiliated_university,
             address=c.address,
             pin=c.pin_code,
             status=c.verification_status
         )
         for c in q.order_by(College.name, College.id).limit(100)
     ])
+
+
+@directory.get('/api/college-locations')
+def locations():
+    state = request.args.get('state', '').strip()[:100]
+    district = request.args.get('district', '').strip()[:100]
+    if state not in STATES:
+        return jsonify(districts=[], cities=[])
+    q = selectable_colleges().filter_by(state=state)
+    districts = [v for (v,) in q.with_entities(College.district).filter(College.district.isnot(None), College.district != '').distinct().order_by(College.district).all()]
+    cities = []
+    if district:
+        cities = [v for (v,) in q.filter_by(district=district).with_entities(College.city).filter(College.city.isnot(None), College.city != '').distinct().order_by(College.city).all()]
+    return jsonify(districts=districts, cities=cities)
 
 
 def selectable_colleges():
@@ -78,6 +100,7 @@ def resolve_college(form):
     name = ' '.join(form.get('college_name', '').split())
     state = form.get('state', '').strip()
     district = ' '.join(form.get('district', '').split())
+    city = ' '.join(form.get('city', '').split())
     address = form.get('college_address', '').strip()
     pin = form.get('pin_code', '').strip()
 
@@ -87,6 +110,7 @@ def resolve_college(form):
         or state not in STATES
         or not district
         or len(district) > 100
+        or len(city) > 100
         or not address
         or len(address) > 300
         or not re.fullmatch(r'[1-9][0-9]{5}', pin)
@@ -113,6 +137,7 @@ def resolve_college(form):
         name=name,
         state=state,
         district=district,
+        city=city or None,
         address=address,
         pin_code=pin,
         data_source='User submitted',
