@@ -52,7 +52,7 @@ def install_security_monitor(app):
     def monitor_response(response):
         path = request.path.casefold()
         event = classify(response.status_code, request.endpoint, request.method,
-                         path == '/admin' or path.startswith('/admin/'),
+                         (path == '/admin' or path.startswith('/admin/') or path == '/owner' or path.startswith('/owner/')),
                          not request.is_secure)
         if event:
             logger.info(record(event, response.status_code))

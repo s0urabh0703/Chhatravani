@@ -58,6 +58,15 @@ def configure_security(config, env=None):
         if config.get('STORAGE_BACKEND') != 'supabase':
             raise RuntimeError('Cloud deployment requires private cloud storage')
 
+    site_key = env.get('TURNSTILE_SITE_KEY', '').strip()
+    secret_key = env.get('TURNSTILE_SECRET_KEY', '').strip()
+
+    if not site_key or not secret_key:
+        raise RuntimeError('Production requires owner Turnstile credentials')
+
+    config['TURNSTILE_SITE_KEY'] = site_key
+    config['TURNSTILE_SECRET_KEY'] = secret_key
+
     secret = env.get('ADMIN_TOTP_SECRET', '')
     try:
         decoded = base64.b32decode(secret.upper() + '=' * (-len(secret) % 8))

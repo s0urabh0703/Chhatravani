@@ -9,8 +9,18 @@ def apply_browser_security(headers, *, production, secure, static=False):
     headers['X-Frame-Options'] = 'DENY'
     headers['Referrer-Policy'] = 'same-origin'
     headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
-    headers['Content-Security-Policy'] = CSP
-    headers['Content-Security-Policy-Report-Only'] = CSP
+    from flask import has_request_context, request
+
+    policy = CSP
+    if has_request_context() and request.endpoint == 'admin.login' and production:
+        policy = policy.replace(
+            "script-src 'self';",
+            "script-src 'self' https://challenges.cloudflare.com;"
+        )
+        policy += "; frame-src https://challenges.cloudflare.com"
+
+    headers['Content-Security-Policy'] = policy
+    headers['Content-Security-Policy-Report-Only'] = policy
     if not static:
         headers['Cache-Control'] = 'private, no-store'
     if production and secure:

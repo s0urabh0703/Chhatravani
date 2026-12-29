@@ -12,7 +12,7 @@ from models import User, College, Complaint, ManagementProfile
 from utils.login_security import authenticate, start_session
 from utils.admin_mfa import decode_secret, matching_step
 
-admin = Blueprint('admin', __name__, url_prefix='/admin')
+admin = Blueprint('admin', __name__, url_prefix='/owner')
 OWNER = 'admin@chhatravani.in'
 
 

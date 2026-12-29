@@ -74,6 +74,9 @@ def create_app():
             check_form()
             if request.endpoint in ("auth.student_login", "management.login", "authority.login", "admin.login"):
                 from utils.login_security import throttle_login
+                if request.endpoint == "admin.login":
+                    from utils.owner_turnstile import verify_owner_challenge
+                    verify_owner_challenge()
                 throttle_login()
 
     @app.before_request
