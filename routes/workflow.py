@@ -16,7 +16,7 @@ def management_only():
     if not approved(current_user): abort(403)
 
 def record(cid, management=False, lock=False):
-    q = Complaint.query.filter_by(complaint_id=cid)
+    q = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(complaint_id=cid)
     if management:
         management_only(); q = q.filter_by(college_id=current_user.college_id)
     else:

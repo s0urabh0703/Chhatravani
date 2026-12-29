@@ -1,4 +1,3 @@
-
 from functools import wraps
 
 from flask import abort
@@ -18,7 +17,7 @@ def role_required(*allowed_roles):
         def wrapped_view(*args, **kwargs):
 
             # Check whether the user account is active
-            if not current_user.is_active_user:
+            if not current_user.is_active:
                 abort(403)
 
             # Check whether the user has an allowed role

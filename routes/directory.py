@@ -1,4 +1,3 @@
-
 import re
 from flask import Blueprint, request, jsonify
 from sqlalchemy import func, or_
@@ -53,7 +52,7 @@ def search():
 
 def selectable_colleges():
     # Imported pending records remain selectable; user proposals do not.
-    return College.query.filter(College.is_active.is_(True), or_(
+    return College.query.filter(College.is_active.is_(True), College.is_archived.is_(False), or_(
         College.data_source.is_(None), College.data_source != "User submitted",
         College.verification_status == "Verified"))
 
@@ -69,7 +68,7 @@ def resolve_college(form):
         ):
             raise ValueError('Select a valid college.')
 
-        college = selectable_colleges().filter_by(id=int(value)).first()
+        college = selectable_colleges().filter_by(id=int(value)).with_for_update().first()
 
         if not college:
             raise ValueError('College unavailable.')

@@ -1,4 +1,3 @@
-
 from extensions import db
 from flask_login import UserMixin
 from datetime import datetime, timezone
@@ -58,7 +57,7 @@ class User(UserMixin, db.Model):
 
     @property
     def is_active(self):
-        return bool(self.is_active_user)
+        return bool(self.is_active_user and (self.college_id is None or (self.college and not self.college.is_archived)))
 
     def __repr__(self):
         return f"<User {self.email}>"

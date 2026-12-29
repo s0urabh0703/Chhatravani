@@ -1,4 +1,3 @@
-
 from extensions import db
 from datetime import datetime, timezone
 
@@ -68,6 +67,8 @@ class College(db.Model):
         db.Boolean,
         default=True
     )
+
+    is_archived = db.Column(db.Boolean, nullable=False, default=False, server_default="0")
 
     created_at = db.Column(
         db.DateTime,

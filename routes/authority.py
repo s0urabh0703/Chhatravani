@@ -52,7 +52,7 @@ def logout():
 @authority.get('/authority/dashboard')
 @login_required
 def dashboard():
-    guard(); base=Complaint.query.filter(Complaint.escalated_at.isnot(None)); q=base
+    guard(); base=Complaint.query.filter(Complaint.college.has(is_archived=False)).filter(Complaint.escalated_at.isnot(None)); q=base
     college=request.args.get('college',type=int)
     if college: q=q.filter_by(college_id=college)
     if request.args.get('overdue')=='1': q=q.filter(Complaint.higher_authority_action_deadline<=datetime.now(timezone.utc).replace(tzinfo=None),Complaint.status.notin_(['Resolved','Closed']))
@@ -62,7 +62,7 @@ def dashboard():
 @authority.route('/authority/complaints/<cid>',methods=['GET','POST'])
 @login_required
 def detail(cid):
-    guard(); q=Complaint.query.filter_by(complaint_id=cid).filter(Complaint.escalated_at.isnot(None))
+    guard(); q=Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(complaint_id=cid).filter(Complaint.escalated_at.isnot(None))
     c=(q.with_for_update() if request.method=='POST' else q).first_or_404()
     if request.method=='POST':
         check_form(); action=request.form.get('action'); message=request.form.get('message','').strip()

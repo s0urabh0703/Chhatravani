@@ -106,7 +106,7 @@ def create_app():
     @role_required("student")
     def student_dashboard():
 
-        complaints = Complaint.query.filter_by(
+        complaints = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(
             student_id=current_user.id
         )
 

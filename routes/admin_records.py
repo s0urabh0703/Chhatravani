@@ -40,7 +40,7 @@ def colleges():
     state=request.args.get('state','')
     if state: q=q.filter_by(state=state)
     pending=request.args.get('pending')=='1'
-    if pending: q=q.filter_by(data_source='User submitted',verification_status='Pending')
+    if pending: q=q.filter_by(data_source='User submitted',verification_status='Pending',is_archived=False)
     page=q.order_by(College.id).paginate(page=max(1,min(request.args.get('page',1,type=int),100000)),per_page=30,error_out=False)
     return render_template('admin/records.html',kind='colleges',page=page,term=term,state=state,pending=pending)
 
@@ -51,8 +51,15 @@ def college_record(record_id):
     if record_id is not None and c is None: abort(404)
     if request.method=='POST':
         reason=confirm(); action=request.form.get('action')
-        before={k:getattr(c,k) for k in (*FIELDS,'verification_status','is_active')} if c else {}
-        if action=='save':
+        before={k:getattr(c,k) for k in (*FIELDS,'verification_status','is_active','is_archived')} if c else {}
+        if c and c.is_archived and action != 'restore': abort(409,'Restore institution first.')
+        if c and action=='archive':
+            if c.is_active or User.query.filter_by(college_id=c.id,is_active_user=True).with_for_update().first() or ManagementProfile.query.filter_by(approved_college_id=c.id).first(): abort(409,'Deactivate institution and accounts first.')
+            c.is_archived=True
+        elif c and action=='restore':
+            if not c.is_archived: abort(409)
+            c.is_archived=False; c.is_active=False
+        elif action=='save':
             values={k:request.form.get(k,'').strip() or None for k in FIELDS}
             if any(v and len(v)>FIELDS[k] for k,v in values.items()) or not values['name'] or values['state'] not in STATES or not values['district'] or (values['pin_code'] and not re.fullmatch(r'[1-9][0-9]{5}',values['pin_code'])): abort(400,'Invalid college fields.')
             duplicate=College.query.filter_by(name=values['name'],state=values['state'],district=values['district'])
@@ -72,7 +79,7 @@ def college_record(record_id):
         else: abort(400)
         try: db.session.flush()
         except IntegrityError: db.session.rollback(); abort(409,'Duplicate institution code.')
-        audit('college.'+action,c.id,before,{k:getattr(c,k) for k in (*FIELDS,'verification_status','is_active')},reason); commit()
+        audit('college.'+action,c.id,before,{k:getattr(c,k) for k in (*FIELDS,'verification_status','is_active','is_archived')},reason); commit()
         return redirect(url_for('admin.college_record',record_id=c.id))
     return render_template('admin/college.html',c=c,fields=FIELDS)
 
@@ -93,6 +100,9 @@ def account_record(record_id):
     if request.method=='POST':
         if u.role=='management' and not p: abort(409,'Management profile missing.')
         reason=confirm(); action=request.form.get('action'); before={'active':u.is_active_user,'approval':p.verification_status if p else None}
+        if action in ('approve','reactivate') and u.college_id is not None:
+            college=College.query.filter_by(id=u.college_id).with_for_update().first()
+            if not college or college.is_archived: abort(409,'Restore institution first.')
         if action=='suspend' and u.is_active_user and (not p or p.verification_status=='Approved'):
             u.is_active_user=False
             if p: p.verification_status='Suspended'; p.approved_college_id=None

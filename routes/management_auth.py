@@ -46,7 +46,7 @@ def login():
 def dashboard():
     if not approved(current_user): abort(403)
     from models import Complaint
-    base = Complaint.query.filter_by(college_id=current_user.college_id)
+    base = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(college_id=current_user.college_id)
     counts = {key: base.filter_by(status=key).count() for key in ['Submitted','Acknowledged','In Progress','Resolved','Closed','Reopened']}
     counts.update(total=base.count(), public=base.filter_by(visibility='Public').count(), private=base.filter_by(visibility='Private').count())
     q=base

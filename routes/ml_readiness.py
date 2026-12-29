@@ -12,7 +12,7 @@ ml_readiness=Blueprint('ml_readiness',__name__)
 @role_required('management')
 def dashboard():
     if not approved(current_user): abort(403)
-    q=Complaint.query.filter_by(college_id=current_user.college_id)
+    q=Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(college_id=current_user.college_id)
     total=q.count()
     closed=q.filter(Complaint.status=='Closed',Complaint.closed_at.isnot(None)).count()
     escalated=q.filter(Complaint.escalated_at.isnot(None)).count()

@@ -77,7 +77,7 @@ def login():
 
 @admin.get('/dashboard')
 def dashboard():
-    counts = [('Institutions',College.query.count()),('Students',User.query.filter_by(role='student').count()),('Complaints',Complaint.query.count()),('Verified institutions',College.query.filter_by(verification_status='Verified',is_active=True).count()),('Pending college requests',College.query.filter_by(data_source='User submitted',verification_status='Pending').count()),('Pending management',ManagementProfile.query.filter_by(verification_status='Pending').count())]
+    counts = [('Institutions',College.query.filter_by(is_archived=False).count()),('Students',User.query.filter_by(role='student').filter((User.college_id.is_(None)) | User.college.has(is_archived=False)).count()),('Complaints',Complaint.query.filter(Complaint.college.has(is_archived=False)).count()),('Verified institutions',College.query.filter_by(verification_status='Verified',is_active=True,is_archived=False).count()),('Pending college requests',College.query.filter_by(data_source='User submitted',verification_status='Pending',is_archived=False).count()),('Pending management',ManagementProfile.query.filter_by(verification_status='Pending').filter(ManagementProfile.user.has(User.college.has(is_archived=False))).count())]
     return render_template('admin/dashboard.html',counts=counts)
 
 

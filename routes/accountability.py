@@ -11,7 +11,7 @@ accountability = Blueprint('accountability', __name__)
 
 def report(college_id=None):
     now = datetime.now(timezone.utc).replace(tzinfo=None)
-    colleges = College.query.filter_by(is_active=True, verification_status='Verified')
+    colleges = College.query.filter_by(is_active=True, verification_status='Verified', is_archived=False)
     if college_id is not None: colleges = colleges.filter_by(id=college_id)
     colleges = colleges.order_by(College.name, College.id).all()
     ids = [c.id for c in colleges]

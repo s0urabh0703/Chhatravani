@@ -29,18 +29,18 @@ def register_commands(app):
     @app.cli.command('pending-management')
     def pending():
         require_admin()
-        for p in ManagementProfile.query.filter_by(verification_status='Pending').all(): click.echo(f'{p.id}: {p.user.email} | college {p.user.college_id}: {p.user.college.name}')
+        for p in ManagementProfile.query.filter_by(verification_status='Pending').filter(ManagementProfile.user.has(User.college.has(is_archived=False))).all(): click.echo(f'{p.id}: {p.user.email} | college {p.user.college_id}: {p.user.college.name}')
     @app.cli.command('pending-colleges')
     def pending_colleges():
         require_admin()
-        for c in College.query.filter_by(data_source='User submitted', verification_status='Pending').order_by(College.id):
+        for c in College.query.filter_by(data_source='User submitted', verification_status='Pending', is_archived=False).order_by(College.id):
             click.echo(f'{c.id}: {c.name!r} | {c.district!r}, {c.state!r} | {c.address!r} | {c.pin_code!r}')
     @app.cli.command('verify-college')
     @click.argument('college_id',type=int)
     def verify(college_id):
         require_admin()
-        c=db.session.get(College,college_id)
-        if not c or (not c.is_active and not (c.data_source == "User submitted" and c.verification_status == "Pending")): raise click.ClickException('College unavailable.')
+        c=College.query.filter_by(id=college_id).with_for_update().first()
+        if not c or c.is_archived or (not c.is_active and not (c.data_source == "User submitted" and c.verification_status == "Pending")): raise click.ClickException('College unavailable.')
         click.confirm(f'Have you independently verified {c.name}?',abort=True);c.verification_status='Verified';c.is_active=True;db.session.commit()
     @app.cli.command('approve-management')
     @click.argument('profile_id',type=int)
@@ -51,8 +51,8 @@ def register_commands(app):
         if not admin or not check_password_hash(admin.password_hash,click.prompt('Administrator password',hide_input=True)): raise click.ClickException('Invalid administrator credentials.')
         p=ManagementProfile.query.filter_by(id=profile_id).with_for_update().first()
         if not p or p.verification_status!='Pending' or p.user.role!='management': raise click.ClickException('Not a pending management profile.')
-        c=p.user.college
-        if not c or not c.is_active or c.verification_status!='Verified': raise click.ClickException('Verify institution first.')
+        c=College.query.filter_by(id=p.user.college_id).with_for_update().first()
+        if not c or c.is_archived or not c.is_active or c.verification_status!='Verified': raise click.ClickException('Verify institution first.')
         click.confirm(f'Have you verified authority of {p.user.email} to represent {c.name}?',abort=True)
         p.verification_status='Approved';p.approved_college_id=c.id;p.approved_by=admin.id;p.approved_at=datetime.now(timezone.utc).replace(tzinfo=None);p.user.is_active_user=True
         from utils.login_security import revoke_sessions

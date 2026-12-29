@@ -304,7 +304,7 @@ def create_complaint():
 @role_required("student")
 def my_complaints():
 
-    complaints = Complaint.query.filter_by(
+    complaints = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(
         student_id=current_user.id
     ).order_by(
         Complaint.created_at.desc()
@@ -326,7 +326,7 @@ def my_complaints():
 @role_required("student")
 def complaint_details(complaint_id):
 
-    complaint_record = Complaint.query.filter_by(
+    complaint_record = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(
         complaint_id=complaint_id,
         student_id=current_user.id
     ).first_or_404()
@@ -346,7 +346,7 @@ def complaint_details(complaint_id):
 def public_complaints():
 
     # Fetch public complaints
-    complaints = Complaint.query.filter_by(
+    complaints = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(
         visibility="Public"
     ).order_by(
         Complaint.created_at.desc()
@@ -439,7 +439,7 @@ def support_complaint(complaint_id):
     # FIND ELIGIBLE PUBLIC COMPLAINT
     # -------------------------------------------------
 
-    complaint_record = Complaint.query.filter_by(
+    complaint_record = Complaint.query.filter(Complaint.college.has(is_archived=False)).filter_by(
         id=complaint_id,
         visibility="Public",
         college_id=current_user.college_id

@@ -50,7 +50,7 @@ def safe_cell(value):
 def complaint_export():
     reason = confirm()
     q, filters = filtered()
-    rows = q.limit(5001).all()
+    rows = q.filter(College.is_archived.is_(False)).limit(5001).all()
     if len(rows)>5000: abort(400,'Narrow filters to at most 5000 complaints.')
     out = io.StringIO(newline='')
     writer = csv.writer(out)

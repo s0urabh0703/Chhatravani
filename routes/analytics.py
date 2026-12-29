@@ -19,7 +19,7 @@ def safe_cell(value):
 @login_required
 def dashboard(role):
     if not current_user.is_active: abort(403)
-    q = db.session.query(Complaint.id, Complaint.created_at, Complaint.status, Complaint.category, Complaint.department, College.state, College.district, College.name, Complaint.acknowledged_at, Complaint.resolved_at, Complaint.closed_at, Complaint.escalated_at).join(College, College.id==Complaint.college_id)
+    q = db.session.query(Complaint.id, Complaint.created_at, Complaint.status, Complaint.category, Complaint.department, College.state, College.district, College.name, Complaint.acknowledged_at, Complaint.resolved_at, Complaint.closed_at, Complaint.escalated_at).join(College, College.id==Complaint.college_id).filter(College.is_archived.is_(False))
     if role=='student' and current_user.role=='student':
         q=q.filter(Complaint.student_id==current_user.id)
     elif role=='management' and current_user.role=='management' and approved(current_user):
