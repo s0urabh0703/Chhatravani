@@ -5,13 +5,13 @@
 <select id="state" name="state" class="form-select mb-2"><option value="">All states</option>{% for s in india_states %}<option>{{ s }}</option>{% endfor %}</select>
 <label for="district">District</label><input id="district" name="district" list="college-districts" maxlength="100" class="form-control mb-2" autocomplete="off"><datalist id="college-districts"></datalist>
 <label for="city">City (if available)</label><input id="city" name="city" list="college-cities" maxlength="100" class="form-control mb-2" autocomplete="off"><datalist id="college-cities"></datalist>
-<label for="college-search">College name or AISHE code</label><input id="college-search" class="form-control mb-2" maxlength="200" autocomplete="off">
+<label for="college-search">College name or AISHE code</label><input id="college-search" class="form-control mb-2" maxlength="300" autocomplete="off">
 <label for="college-open">Select institution</label><button type="button" id="college-open" class="btn btn-outline-secondary w-100 text-start" aria-expanded="false" aria-controls="college-results">Select your college</button><div id="college-results" class="list-group border rounded mt-1 overflow-auto" hidden></div><select id="college-id" name="college_id" class="visually-hidden" tabindex="-1" aria-label="Selected institution" required><option value="">Select your college</option><option value="others">Others — My college is not listed</option></select>
 <p id="college-message" class="small text-muted" role="status">Search or choose a location.</p>
 <div id="college-details" class="border rounded p-3 mb-2" hidden></div>
 <button type="button" id="college-reset" class="btn btn-sm btn-outline-secondary mb-2">Clear selection and filters</button>
 <div id="other-college" hidden>
-<label for="other-name">College name</label><input id="other-name" name="college_name" maxlength="200" class="form-control mb-2" disabled>
+<label for="other-name">College name</label><input id="other-name" name="college_name" maxlength="300" class="form-control mb-2" disabled>
 <label for="other-address">College address</label><textarea id="other-address" name="college_address" maxlength="300" class="form-control mb-2" disabled></textarea>
 <label for="other-pin">PIN code</label><input id="other-pin" name="pin_code" maxlength="6" pattern="[1-9][0-9]{5}" class="form-control" disabled>
 <small>New institutions require verification.</small></div>

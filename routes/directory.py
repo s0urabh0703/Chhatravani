@@ -18,7 +18,7 @@ def states():
 def search():
     q = selectable_colleges()
 
-    term = request.args.get('q', '').strip()[:200]
+    term = request.args.get('q', '').strip()[:300]
     state = request.args.get('state', '').strip()[:100]
     district = request.args.get('district', '').strip()[:100]
 
@@ -106,7 +106,7 @@ def resolve_college(form):
 
     if (
         not name
-        or len(name) > 200
+        or len(name) > 300
         or state not in STATES
         or not district
         or len(district) > 100

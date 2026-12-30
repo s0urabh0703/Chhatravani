@@ -64,7 +64,7 @@ def register_commands(app):
     @click.argument('filename',type=click.Path(exists=True,dir_okay=False))
     def import_colleges(filename):
         require_admin()
-        fields={'aishe_code':50,'name':200,'state':100,'district':100,'address':300,'pin_code':6,'institution_type':100,'ownership_type':100,'affiliated_university':250,'website':255,'data_source':100}
+        fields={'aishe_code':50,'name':300,'state':100,'district':100,'address':300,'pin_code':6,'institution_type':100,'ownership_type':100,'affiliated_university':250,'website':255,'data_source':100}
         added=skipped=0
         with open(filename,encoding='utf-8-sig',newline='') as f:
             reader=csv.DictReader(f)
